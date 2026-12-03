@@ -1,30 +1,31 @@
 # Verdict — Modèle de scoring Pyrenex Crédit v2
 
-> Document destiné à Sophie Léger (Lead Data, Pyrenex Crédit).
-> 1 page max.
-
 ## Contexte
 
-(En une phrase : pourquoi ce travail, qu'est-ce qui était attendu.)
+Pyrenex Crédit, un organisme de crédit conso régional, veut mettre à jour leur modèle de scoring pour évaluer la confiance des prêts.
+
 
 ## Démarche
 
-(En 2-3 phrases : dataset utilisé, split, nombre de configurations testées,
-critères d'évaluation.)
+Le dataset utilisé comporte 24k lignes, des données Nan et présente beaucoup plus de "Fully Paid" que de "Charged Off".
+4 configurations RandomForest furent testées. Nous avons choisi celle donant les f1 et roc-au plus proche de 1
+
 
 ## Verdict chiffré — capacité de tri
 
 | Métrique | baseline 2017 (test 2017, chiffres de son README) | v2 (holdout) | Variation |
 |---|---|---|---|
-| F1 macro | … | … | … |
-| ROC-AUC | … | … | … |
-| Rappel défaut | … | … | … |
-| Précision défaut | … | … | … |
+| F1 macro | 0.5018 | 0.6106 | 0.1088 |
+| ROC-AUC | 0.7296 | 0.7346 | 0.005 |
+| Rappel défaut | 0.05 | 0.6491387126019945 | 0.5991387126019945 |
+| Précision défaut | 0.61 | 0.3269406392694064 | -0.2830593607305936 |
 
 Les deux jeux diffèrent : la comparaison est indicative, dis-le dans ton
 verdict. Écris « n.d. » si une métrique n'existe pas dans le README baseline.
 
-**Configuration retenue** : (rappel des hyperparamètres principaux)
+On constate que le nouveau modèle donne des métriques meilleurs, excepté pour la précision des défauts. Les données sont déséquilibrées (beaucoup plus de "Fully Paid" que de "Charged off", si on veut repérer le plus de "Charged Off", il ya aura alors plus de faux "Fully Paid", ce qui fait baisser la précision.
+
+**Configuration retenue** : n_estimators= 200, max_depth= 10, min_samples_leaf= 10, class_weight="balanced", random_state= 42, n_jobs= -1
 
 **Seuil de décision utilisé** : … — Garde ici le seuil par défaut (0,5) : tu choisiras ton seuil au challenge seuil de M1-B2.
 La précision de la classe défaut se lit dans la sortie console de
