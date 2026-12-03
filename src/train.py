@@ -55,7 +55,24 @@ CONFIGS: dict[str, dict] = {
         "random_state": 42,
         "n_jobs": -1,
     },
-    # TODO — ajoute ton propre jeu d'hyperparamètres ici
+    
+    "perso": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+    },#f1_macro': 0.6018361383003961, 'roc_auc': 0.7420949596540445
+
+    "perso2": {
+        "n_estimators": 150,
+        "max_depth": 20,
+        "min_samples_leaf": 20,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+    }#{'f1_macro': 0.6140210483855365, 'roc_auc': 0.7439216517367309}
 }
 
 
