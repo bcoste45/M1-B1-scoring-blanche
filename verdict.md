@@ -75,9 +75,7 @@ rattrapé, et qui les instruit ?)
 
 ## Recommandation
 
-✅ **Remplacer Pyrenex-risk-v1** par v2 *OU* ⛔ **Ne pas remplacer** —
-choisis et justifie en une phrase, en t'appuyant sur les chiffres du tableau
-ci-dessus (et sur le tableau des coûts si tu l'as rempli).
+Il vaut mieux remplacer le modèle par v2, car plus de refus de crédit sont détéctés.
 
 ---
 
@@ -87,8 +85,19 @@ ci-dessus (et sur le tableau des coûts si tu l'as rempli).
 
 ## Seuil
 
-> À remplir au challenge seuil de M1-B2 (tâche 8, énoncé dans le README du
-> repo M1-B2) : 5 lignes. Seuil retenu et pourquoi (coût 5:1), ce qu'il coûte
-> en refus, ce qu'a donné le holdout, ce que l'accuracy cache ici.
+Le seuil par défaut est de 0,5 (demande d'un client considérée refusé si la probabilité est de plus de 0,5), mais en testant on constate qu'un seuil de 0,4 est meilleur.
 
-…
+- Seuil retenu : 0,4 , choisi sur le test interne parce qu'il donne le plus petit coût avec un défaut qui coûte 5 fois un refus (coût 2674 contre 2715 à 0,5).
+- Ce qu'il coûte : 2711 refus sur 4 800 dossiers (contre 1708 au seuil 0,5).
+- Ce qu'il rattrape : rappel défaut 0.840317 , précision défaut 0.273700 .
+- Holdout (une seule fois) : rappel 0.8232094288304623 , précision 0.26943620178041544 , 3370 refus sur 6 000 : le choix tient .
+- Ce que l'accuracy cache : « tout accepter » a une accuracy de 0.816042 parce que 81 % des clients remboursent, mais elle laisse passer tous les défauts.
+
+
+|| Rappel | Précision | Nombre de refus |
+|---|---|---|---|
+| Test | 0.840317 | 0.273700 | 2711/4800 (56,48%) |
+| Hold | 0.8232094288304623 | 0.26943620178041544 | 3370/6000 (56,17%) |
+
+Les chiffres sont proches, le choix tient. 
+
